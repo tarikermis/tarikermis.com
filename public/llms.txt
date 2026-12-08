@@ -23,7 +23,7 @@ Contact: tarik@n3tz.ai, +49 1573 753 22 27. Working languages: German, English, 
 
 ## Case studies
 
-- B2B car dealer (anonymised, client since 2024, now a client of n3tz GmbH): purchase bots, custom software for processing each vehicle (bought as Griffi Custom, November 2026), Griffi document archive
+- B2B car dealer (anonymised, client since 2024, now a client of n3tz GmbH): purchase bots, custom software for processing each vehicle (bought as Griffi Custom, November 2026)
 - [StoreRadar24](https://storeradar24.de): client web app that writes a location report (SWOT, nearby competitors, five fitting uses, sources and dates, PDF) for a German address; development and technical operation by n3tz
 - [MD Cleaning](https://mdcleaning-saar.de): website for a cleaning and caretaking business in Völklingen
 - [Medivaro Pflege](https://medivaro-pflege.de): website and care-box application flow into the billing portal, with a human check before submission
