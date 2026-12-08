@@ -213,7 +213,7 @@ const casesDe: Case[] = [
       'Eine eigene Software nur für seinen Betrieb. Darin läuft jedes Fahrzeug vom Kauf bis zur Übergabe, mit Fristen und Dokumenten, und sie löst seine alten Listen ab.',
       'Griffi als digitale Ablage für Belege und Dokumente.',
     ],
-    result: 'Aus dem ersten Auftrag 2024 ist eine feste Zusammenarbeit geworden. Einkauf und Abwicklung laufen heute über Software, die ich für ihn baue und betreue.',
+    result: 'Aus dem ersten Auftrag 2024 ist eine feste Zusammenarbeit geworden, und heute ist er Kunde der n3tz GmbH. Seine eigene Software hat er im November 2026 als Griffi Custom gekauft und bezahlt. Einkauf und Abwicklung laufen über Software, die ich für ihn baue und betreue.',
   },
   {
     id: 'medivaro',
@@ -284,14 +284,14 @@ const casesDe: Case[] = [
     client: 'Griffi',
     sector: 'Digitale Bürokraft fürs Handwerk',
     kind: 'Mein eigenes Produkt',
-    title: 'Griffi nimmt Anrufe und Anfragen an, legt sie beim Kunden ab und bereitet Angebote vor.',
+    title: 'Griffi nimmt Anrufe und Anfragen an und bereitet Angebote, Aufmaß und Rechnungen vor. Raus geht nur, was der Betrieb freigibt.',
     problem: 'Meine Mutter arbeitet seit 30 Jahren im Büro eines Handwerksbetriebs. Was dort liegen bleibt, hängt zwischen Telefon, Papier und Programmen.',
     built: [
-      'Telefon, Website-Chat, Postfach und Belege laufen in einem Programm zusammen. Am Telefon spricht ein eigener KI-Assistent.',
+      'Telefon, Website-Chat, Postfach und Belege laufen in einem Programm zusammen. Am Telefon spricht Griffi selbst und antwortet aus dem Wissen, das der Betrieb freigegeben hat.',
       'Die Daten liegen in der EU, sensible Felder sind verschlüsselt, und nichts geht ohne Freigabe raus.',
       'Selbst entwickelt, von der Telefonanlage bis zur Abrechnung.',
     ],
-    result: 'Im täglichen Einsatz bei ersten Handwerks- und Servicebetrieben. Ein Pilotbetrieb hat seine Belegarbeit von rund zwei Stunden auf zehn Minuten gebracht (selbst berichtet, nicht unabhängig gemessen).',
+    result: 'Seit August 2026 im echten Betrieb. Eine Schreinerei arbeitet täglich damit. Im November 2026 hat ein Kunde Griffi Custom als eigene Software gekauft, und seit dem 01.12.2026 zahlt der erste Betrieb für Griffi Komplett. Beim Startup Launchpad 2026 gab es Platz 3 im Pitch und den Publikumspreis. In meinem eigenen Betrieb dauert die Belegarbeit statt rund zwei Stunden nur noch zehn Minuten im Monat.',
     image: { src: '/assets/work/griffi.webp', width: 1280, height: 889, alt: 'Startseite von griffi.ai' },
     link: { label: 'griffi.ai', href: 'https://griffi.ai' },
   },
@@ -324,7 +324,7 @@ const casesEn: Case[] = [
       'Custom software built only for his business. Each vehicle runs through it from purchase to handover, with deadlines and documents, and it is replacing his old lists.',
       'Griffi as the digital archive for receipts and documents.',
     ],
-    result: 'The first job in 2024 turned into a lasting partnership. Buying and processing now run on software I build and maintain for him.',
+    result: 'The first job in 2024 turned into a lasting partnership, and today he is a client of n3tz GmbH. In November 2026 he bought and paid for his own software as Griffi Custom. Buying and processing run on software I build and maintain for him.',
   },
   {
     id: 'medivaro',
@@ -395,14 +395,14 @@ const casesEn: Case[] = [
     client: 'Griffi',
     sector: 'A digital office assistant for trades',
     kind: 'My own product',
-    title: 'Griffi answers calls and enquiries, files them with the customer and prepares quotes.',
+    title: 'Griffi answers calls and enquiries and prepares quotes, site measurements and invoices. Nothing goes out until the business approves it.',
     problem: 'My mother has worked in the office of a trade business for 30 years. What piles up there sits between the phone, paper and software.',
     built: [
-      'Phone, website chat, inbox and receipts come together in one program. On the phone, its own AI assistant does the talking.',
+      'Phone, website chat, inbox and receipts come together in one program. On the phone, Griffi itself does the talking and answers from the knowledge the business has approved.',
       'Data stays in the EU, sensitive fields are encrypted, and nothing goes out without approval.',
       'Built in-house, from the phone system to billing.',
     ],
-    result: 'In daily use at the first trade and service businesses. One pilot business cut its receipt work from about two hours to ten minutes (self-reported, not independently measured).',
+    result: 'In real use since August 2026. A joinery works with it every day. In November 2026 a client bought Griffi Custom as its own software, and since 1 December 2026 the first business has been paying for Griffi Komplett. At Startup Launchpad 2026 it took 3rd place in the pitch and the audience award. In my own business, receipt work went from about two hours to ten minutes a month.',
     image: { src: '/assets/work/griffi.webp', width: 1280, height: 889, alt: 'Homepage of griffi.ai' },
     link: { label: 'griffi.ai', href: 'https://griffi.ai' },
   },
@@ -533,7 +533,7 @@ export const copy: Record<Locale, Copy> = {
       pricing: 'Abgerechnet wird als Festpreis oder nach Aufwand. Beides steht vorher im Angebot.',
     },
     about: {
-      title: 'Nach zehn Jahren Software für große Firmen baue ich sie jetzt für Betriebe wie deinen.',
+      title: 'Seit 2016 baue ich Software, lange für große Firmen. Jetzt baue ich sie für Betriebe wie deinen.',
       paragraphs: [
         'Ich bin Fachinformatiker und entwickle seit 2016 Software. Zuletzt war ich Lead Developer in München und freiberuflicher KI-Entwickler für einen DAX-Konzern. Dort habe ich eine Plattform für Dokumente von der Idee bis in den echten Betrieb gebracht.',
         'Mit n3tz habe ich in Saarbrücken eine eigene Firma gegründet und Griffi gebaut, die digitale Bürokraft fürs Handwerk. Als Freiberufler bringe ich dieselbe Technik in deinen Betrieb, in Paketen, die zu kleinen Firmen passen.',
@@ -680,7 +680,7 @@ export const copy: Record<Locale, Copy> = {
       pricing: 'Billed as a fixed price or by time. Either way it is in the offer first.',
     },
     about: {
-      title: 'After ten years of software for large companies, I now build it for businesses like yours.',
+      title: 'I have built software since 2016, for years for large companies. Now I build it for businesses like yours.',
       paragraphs: [
         'I trained as an application developer and have built software since 2016. Most recently as lead developer in Munich and as a freelance AI engineer for a DAX-listed group, where I took a document platform from idea to production.',
         'With n3tz I founded my own company in Saarbrücken and built Griffi, a digital office assistant for trades. As a freelancer I bring the same technology to your business, in packages that fit small companies.',
