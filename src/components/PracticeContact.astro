@@ -1,0 +1,26 @@
+---
+import { copy, profile, type Locale } from '@/data/practice';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = copy[locale];
+---
+
+<section id="kontakt" class="pp-contact pp-wrap" aria-labelledby="contact-title">
+  <div class="pp-contact__card">
+    <div class="pp-contact__copy">
+      <h2 id="contact-title">{c.contact.title}</h2>
+      <p>{c.contact.text}</p>
+      <a class="pp-contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <div class="pp-contact__actions">
+        <a class="pp-btn pp-btn--primary" href={`mailto:${profile.email}`}>{c.contact.mail}</a>
+        <a class="pp-btn pp-btn--line" href={`tel:${profile.phoneHref}`}>{c.contact.call} · {profile.phone}</a>
+        <button class="pp-btn pp-btn--ghost" type="button" data-copy-email={profile.email} data-copied-label={c.contact.copied}>{c.contact.copy}</button>
+        <a class="pp-btn pp-btn--ghost" href="/contact.vcf" download>{c.contact.vcard}</a>
+      </div>
+    </div>
+  </div>
+</section>

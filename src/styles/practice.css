@@ -827,32 +827,33 @@
 /* About */
 .pp-about {
   display: grid;
-  gap: 28px;
-}
-
-.pp-about__photo img {
-  width: 100%;
-  height: auto;
-  max-height: 420px;
-  border-radius: 16px;
-  object-fit: cover;
-  object-position: 50% 25%;
-}
-
-.pp-about__photo figcaption {
-  margin-top: 8px;
-  color: var(--pp-muted);
-  font-size: 0.8125rem;
+  gap: 20px;
 }
 
 .pp-about__copy {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-width: 46rem;
 }
 
-.pp-about__copy h2 {
-  margin-bottom: 4px;
+.pp-about > h2 {
+  text-wrap: balance;
+}
+
+/* Long labels wrap; the arrow stays glued to the last word instead of floating to the box edge */
+.pp-about__links .pp-arrow {
+  display: block;
+  padding-block: 11px;
+  line-height: 22px;
+}
+
+.pp-about__links .pp-arrow::after {
+  content: '\00a0↗';
+}
+
+.pp-about__links .pp-arrow--internal::after {
+  content: '\00a0→';
 }
 
 .pp-facts {
@@ -1219,14 +1220,28 @@
     gap: 36px 48px;
   }
 
-  .pp-about {
-    grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
-    align-items: start;
-    gap: 64px;
+  /* Award block: heading across the top, the two paragraphs side by side, the source link underneath */
+  .pp-about > h2 {
+    max-width: 30ch;
   }
 
-  .pp-about__photo img {
-    max-height: none;
+  .pp-about--award {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px 64px;
+  }
+
+  .pp-about--award > h2,
+  .pp-about--award > .pp-about__links {
+    grid-column: 1 / -1;
+  }
+
+  .pp-about--award .pp-about__copy {
+    display: grid;
+    grid-column: 1 / -1;
+    max-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 64px;
   }
 
   .pp-faq {
@@ -1247,6 +1262,32 @@
 
 /* Desktop */
 @media (min-width: 1100px) {
+  /* Home about block: text and links on the left, facts on the right, heading across the top */
+  .pp-about--profile {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: 28px 64px;
+  }
+
+  .pp-about--profile > h2 {
+    grid-column: 1 / -1;
+  }
+
+  .pp-about--profile .pp-about__copy {
+    grid-area: 2 / 1;
+  }
+
+  .pp-about--profile .pp-facts {
+    grid-area: 2 / 2 / span 2;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0 !important;
+  }
+
+  .pp-about--profile .pp-about__links {
+    grid-area: 3 / 1;
+  }
+
   .pp-nav {
     display: flex;
     gap: 28px;
@@ -1288,6 +1329,140 @@
 
   .pp-steps span {
     grid-row: auto;
+  }
+}
+
+/* Founder page and the small additions around it */
+.pp-hero--page h1 {
+  font-size: clamp(1.875rem, 6.4vw, 3.25rem);
+  line-height: 1.12;
+}
+
+.pp-facts--wide {
+  margin-top: 28px !important;
+}
+
+.pp-arrow--internal::after {
+  content: '→';
+}
+
+.pp-textlink {
+  color: var(--pp-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pp-work__more {
+  margin-top: 40px !important;
+  color: var(--pp-ink);
+}
+
+.pp-services .pp-arrow {
+  justify-self: start;
+}
+
+.pp-ledger {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--pp-ink);
+  list-style: none;
+}
+
+.pp-ledger li {
+  display: grid;
+  gap: 8px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--pp-line);
+}
+
+.pp-ledger h3 {
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+
+.pp-ledger p {
+  max-width: 44rem;
+}
+
+.pp-ledger__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.pp-ledger--sources li {
+  gap: 2px;
+  padding-block: 12px;
+}
+
+.pp-ledger--sources p {
+  color: var(--pp-muted);
+  font-size: 0.9375rem;
+}
+
+.pp-timeline {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--pp-ink);
+  list-style: none;
+}
+
+.pp-timeline li {
+  display: grid;
+  gap: 4px 32px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--pp-line);
+}
+
+.pp-timeline__period {
+  color: var(--pp-muted);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-timeline h3 {
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.pp-timeline__org {
+  color: var(--pp-muted);
+  font-size: 0.9375rem;
+}
+
+.pp-timeline li p:last-child {
+  margin-top: 6px;
+  max-width: 44rem;
+  font-size: 0.9375rem;
+}
+
+.pp-stand {
+  margin-top: 12px !important;
+  color: var(--pp-muted);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 800px) {
+  .pp-timeline li {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .pp-facts--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Founder pages only: even heading wraps, and a landscape portrait crop on tablets so the headline is on the first screen */
+.pp--founder h1,
+.pp--founder h2 {
+  text-wrap: balance;
+}
+
+@media (min-width: 560px) and (max-width: 799px) {
+  .pp--founder .pp-hero__portrait img {
+    aspect-ratio: 16 / 10;
+    object-position: 50% 15%;
   }
 }
 

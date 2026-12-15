@@ -1,0 +1,43 @@
+---
+import { copy, profile, type Locale } from '@/data/practice';
+
+interface Props {
+  locale: Locale;
+  /** Language switch target. Defaults to the home page of the other language. */
+  alternatePath?: string;
+  /** Path of the page being rendered, so its own footer link is marked as current. */
+  currentPath?: string;
+}
+
+const { locale, alternatePath, currentPath } = Astro.props;
+const c = copy[locale];
+const switchTo = alternatePath ?? c.alternatePath;
+---
+
+<footer class="pp-footer">
+  <div class="pp-wrap pp-footer__inner">
+    <div class="pp-card" aria-label={locale === 'de' ? 'Visitenkarte' : 'Business card'}>
+      <div class="pp-card__name">
+        <img src="/assets/n3tz-mark.svg" alt="" width="40" height="40" loading="lazy" />
+        <div>
+          <p class="pp-card__title">Tarik Ermis</p>
+          <p>{locale === 'de' ? 'Software für Handwerk und kleine Betriebe' : 'Software for trades and small businesses'}</p>
+        </div>
+      </div>
+      <address class="pp-card__lines">
+        <a href={`tel:${profile.phoneHref}`}>{profile.phone}</a>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <span>n3tz GmbH · Völklingen, Saarland</span>
+      </address>
+    </div>
+    <nav class="pp-footer__links" aria-label={locale === 'de' ? 'Weitere Links' : 'More links'}>
+      <a href={c.aboutPath} aria-current={currentPath === c.aboutPath ? 'page' : undefined}>{c.footer.about}</a>
+      <a href={c.legalPath}>{c.footer.legal}</a>
+      <a href={switchTo} hreflang={locale === 'de' ? 'en' : 'de'}>{c.alternateName}</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={profile.n3tz} target="_blank" rel="noopener noreferrer">n3tz.ai</a>
+      <p>© <span data-year>2026</span> Tarik Ermis</p>
+    </nav>
+  </div>
+</footer>

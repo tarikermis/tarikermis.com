@@ -11,7 +11,7 @@ export const profile = {
   griffi: 'https://griffi.ai',
 } as const;
 
-type Img = { src: string; width: number; height: number; alt: string };
+export type Img = { src: string; width: number; height: number; alt: string };
 
 export type Case = {
   id: string;
@@ -37,6 +37,7 @@ export type Copy = {
   alternateLabel: string;
   alternateName: string;
   legalPath: string;
+  aboutPath: string;
   seo: { title: string; description: string };
   skip: string;
   nav: { plan: string; work: string; services: string; process: string; about: string; cta: string; menu: string };
@@ -75,12 +76,21 @@ export type Copy = {
     mailNone: string;
     mailOutro: string;
   };
-  work: { title: string; intro: string; built: string; result: string; ownProduct: string; more: string; cases: Case[] };
+  work: {
+    title: string;
+    intro: string;
+    built: string;
+    result: string;
+    ownProduct: string;
+    more: string;
+    webdesign: { text: string; label: string; href: string };
+    cases: Case[];
+  };
   griffiShots: Img[];
   services: {
     title: string;
     intro: string;
-    items: Array<{ scene: string; title: string; text: string }>;
+    items: Array<{ scene: string; title: string; text: string; more?: { label: string; href: string } }>;
     extras: string;
   };
   process: {
@@ -92,9 +102,8 @@ export type Copy = {
   about: {
     title: string;
     paragraphs: string[];
-    photo: Img;
-    photoCredit: string;
     facts: Array<{ label: string; value: string }>;
+    more: string;
   };
   faq: { title: string; items: Array<{ q: string; a: string }> };
   contact: {
@@ -106,7 +115,7 @@ export type Copy = {
     copied: string;
     vcard: string;
   };
-  footer: { legal: string; n3tz: string; rights: string };
+  footer: { legal: string; about: string; n3tz: string; rights: string };
 };
 
 const portraitAltDe = 'Tarik Ermis im bordeauxroten T-Shirt im Grünen, Arme verschränkt';
@@ -291,7 +300,7 @@ const casesDe: Case[] = [
       'Die Daten liegen in der EU, sensible Felder sind verschlüsselt, und nichts geht ohne Freigabe raus.',
       'Selbst entwickelt, von der Telefonanlage bis zur Abrechnung.',
     ],
-    result: 'Seit August 2026 im echten Betrieb. Eine Schreinerei arbeitet täglich damit. Im November 2026 hat ein Kunde Griffi Custom als eigene Software gekauft, und seit dem 01.12.2026 zahlt der erste Betrieb für Griffi Komplett. Beim Startup Launchpad 2026 gab es Platz 3 im Pitch und den Publikumspreis. In meinem eigenen Betrieb dauert die Belegarbeit statt rund zwei Stunden nur noch zehn Minuten im Monat.',
+    result: 'Seit August 2026 im echten Betrieb. Eine Schreinerei arbeitet täglich damit. Im November 2026 hat ein Kunde Griffi Custom als eigene Software gekauft, und seit dem 01.12.2026 zahlt der erste Betrieb für Griffi Komplett. Beim Startup Launchpad 2026 gab es Platz 3 im Pitch und den Publikumspreis.',
     image: { src: '/assets/work/griffi.webp', width: 1280, height: 889, alt: 'Startseite von griffi.ai' },
     link: { label: 'griffi.ai', href: 'https://griffi.ai' },
   },
@@ -402,7 +411,7 @@ const casesEn: Case[] = [
       'Data stays in the EU, sensitive fields are encrypted, and nothing goes out without approval.',
       'Built in-house, from the phone system to billing.',
     ],
-    result: 'In real use since August 2026. A joinery works with it every day. In November 2026 a client bought Griffi Custom as its own software, and since 1 December 2026 the first business has been paying for Griffi Komplett. At Startup Launchpad 2026 it took 3rd place in the pitch and the audience award. In my own business, receipt work went from about two hours to ten minutes a month.',
+    result: 'In real use since August 2026. A joinery works with it every day. In November 2026 a client bought Griffi Custom as its own software, and since 1 December 2026 the first business has been paying for Griffi Komplett. At Startup Launchpad 2026 it took 3rd place in the pitch and the audience award.',
     image: { src: '/assets/work/griffi.webp', width: 1280, height: 889, alt: 'Homepage of griffi.ai' },
     link: { label: 'griffi.ai', href: 'https://griffi.ai' },
   },
@@ -429,6 +438,7 @@ export const copy: Record<Locale, Copy> = {
     alternateLabel: 'EN',
     alternateName: 'English',
     legalPath: '/de/impressum/',
+    aboutPath: '/ueber-mich/',
     seo: {
       title: 'Tarik Ermis · Weniger Büroarbeit für Handwerk und kleine Betriebe',
       description: 'Ich nehme Handwerks- und kleinen Betrieben Anrufe, Mails, Angebote und Belege ab, mit Software und KI als Werkzeug. Mit Referenzen und einem Bauplan für deinen Betrieb.',
@@ -447,7 +457,7 @@ export const copy: Record<Locale, Copy> = {
       proof: [
         { value: 'seit 2016', label: 'Software für Konzerne und Betriebe' },
         { value: '26.000+', label: 'Dokumente in einer KI-Plattform, die ich gebaut habe' },
-        { value: 'Publikumspreis', label: 'Demo Day 2026, Universität des Saarlandes' },
+        { value: 'Publikumspreis', label: 'Startup Launchpad 2026, Demo Day an der Universität des Saarlandes' },
       ],
     },
     planner: {
@@ -502,6 +512,11 @@ export const copy: Record<Locale, Copy> = {
       result: 'Ergebnis',
       ownProduct: 'Eigenes Produkt',
       more: 'Ansehen',
+      webdesign: {
+        text: 'Die Websites aus dieser Liste zeigt n3tz auch auf der eigenen Seite zum Webdesign.',
+        label: 'n3tz.ai: Webdesign',
+        href: 'https://n3tz.ai/webdesign/#arbeiten',
+      },
       cases: casesDe,
     },
     griffiShots: [
@@ -513,11 +528,11 @@ export const copy: Record<Locale, Copy> = {
       title: 'Wo ich dir Arbeit abnehme.',
       intro: 'Jedes Projekt beginnt bei einer Aufgabe, die dich heute Zeit kostet. Erkennst du eine davon wieder?',
       items: [
-        { scene: 'Du stehst auf der Baustelle, das Telefon klingelt, und der Anrufer ruft den nächsten Betrieb an.', title: 'Anrufe und Anfragen', text: 'Ein KI-Assistent nimmt ab, wenn du keine Hand frei hast. Er fragt alles, was du für den Rückruf brauchst, und schickt dir eine kurze Notiz. Mails und Chat-Anfragen laufen genauso.' },
-        { scene: 'Abends sitzt du noch am Küchentisch und schreibst Angebote.', title: 'Angebote', text: 'Aus einer Anfrage oder einem Aufmaß entsteht ein Entwurf mit deinen Positionen und Preisen. Du prüfst ihn und schickst ihn ab.' },
-        { scene: 'Am Monatsende suchst du Belege aus Mails, Fotos und Ordnern zusammen.', title: 'Belege', text: 'Ein KI-Assistent sammelt die Belege ein, liest sie und legt sie sortiert ab. Am Monatsende ist der Ordner für das Steuerbüro fertig.' },
+        { scene: 'Du stehst auf der Baustelle, das Telefon klingelt, und der Anrufer ruft den nächsten Betrieb an.', title: 'Anrufe und Anfragen', text: 'Ein KI-Assistent nimmt ab, wenn du keine Hand frei hast. Er fragt alles, was du für den Rückruf brauchst, und schickt dir eine kurze Notiz. Mails und Chat-Anfragen laufen genauso.', more: { label: 'Bei Griffi: KI-Telefonassistent', href: 'https://griffi.ai/ki-telefonassistent-handwerk/' } },
+        { scene: 'Abends sitzt du noch am Küchentisch und schreibst Angebote.', title: 'Angebote', text: 'Aus einer Anfrage oder einem Aufmaß entsteht ein Entwurf mit deinen Positionen und Preisen. Du prüfst ihn und schickst ihn ab.', more: { label: 'Bei Griffi: Von der Anfrage zur Rechnung', href: 'https://griffi.ai/blog/von-der-anfrage-zur-rechnung/' } },
+        { scene: 'Am Monatsende suchst du Belege aus Mails, Fotos und Ordnern zusammen.', title: 'Belege', text: 'Ein KI-Assistent sammelt die Belege ein, liest sie und legt sie sortiert ab. Am Monatsende ist der Ordner für das Steuerbüro fertig.', more: { label: 'Bei Griffi: Belege automatisch erfassen', href: 'https://griffi.ai/blog/belege-automatisch-erfassen-ki/' } },
         { scene: 'Jemand tippt dieselben Daten von einem Programm ins nächste.', title: 'Programme verbinden', text: 'Ich verbinde deine Programme, damit die Daten von selbst weiterlaufen. Klappt ein Fall nicht, landet er mit Grund bei der Person, die ihn klären kann.' },
-        { scene: 'Dein Team ruft dich an, weil es einen Preis oder eine Regel nicht findet.', title: 'Firmenwissen', text: 'Preise, Abläufe und Regeln liegen an einem Ort. Dein Team fragt, und der Assistent antwortet aus euren Unterlagen mit Quelle.' },
+        { scene: 'Dein Team ruft dich an, weil es einen Preis oder eine Regel nicht findet.', title: 'Firmenwissen', text: 'Preise, Abläufe und Regeln liegen an einem Ort. Dein Team fragt, und der Assistent antwortet aus euren Unterlagen mit Quelle.', more: { label: 'Bei Griffi: Eine KI, die deinen Betrieb kennt', href: 'https://griffi.ai/blog/ki-die-deinen-betrieb-kennt/' } },
       ],
       extras: 'Außerdem baue ich Websites, die Anfragen bringen, und schule dein Team im Umgang mit KI.',
     },
@@ -539,14 +554,13 @@ export const copy: Record<Locale, Copy> = {
         'Mit n3tz habe ich in Saarbrücken eine eigene Firma gegründet und Griffi gebaut, die digitale Bürokraft fürs Handwerk. Als Freiberufler bringe ich dieselbe Technik in deinen Betrieb, in Paketen, die zu kleinen Firmen passen.',
         'Ich spreche Deutsch, Englisch und Türkisch. Ich komme vorbei, wenn es hilft, und sonst sehen wir uns per Video.',
       ],
-      photo: { src: '/assets/work/demoday-stage.webp', width: 900, height: 1350, alt: 'Tarik Ermis beim Pitch auf dem Demo Day 2026 der Universität des Saarlandes' },
-      photoCredit: 'Demo Day 2026 · Foto: Viktoriia Karakatsii / SouthWestX',
       facts: [
         { label: 'Firma', value: 'n3tz GmbH, Saarbrücken' },
         { label: 'Schwerpunkt', value: 'KI am Telefon, im Postfach und in euren Unterlagen' },
         { label: 'Zuvor', value: 'DAX-Konzern (freiberuflich), elunic AG, LendeXe' },
         { label: 'Sprachen', value: 'Deutsch, Englisch, Türkisch' },
       ],
+      more: 'Mehr über meinen Werdegang',
     },
     faq: {
       title: 'Häufige Fragen.',
@@ -567,7 +581,7 @@ export const copy: Record<Locale, Copy> = {
       copied: 'Kopiert',
       vcard: 'Kontakt speichern',
     },
-    footer: { legal: 'Impressum und Datenschutz', n3tz: 'n3tz.ai', rights: 'Tarik Ermis' },
+    footer: { legal: 'Impressum und Datenschutz', about: 'Über mich', n3tz: 'n3tz.ai', rights: 'Tarik Ermis' },
   },
   en: {
     lang: 'en',
@@ -576,6 +590,7 @@ export const copy: Record<Locale, Copy> = {
     alternateLabel: 'DE',
     alternateName: 'Deutsch',
     legalPath: '/legal/',
+    aboutPath: '/en/about/',
     seo: {
       title: 'Tarik Ermis · Less office work for trades and small businesses',
       description: 'I take calls, emails, quotes and receipts off trade and small businesses, with software and AI as the tool. With case studies and a build plan for your business.',
@@ -594,7 +609,7 @@ export const copy: Record<Locale, Copy> = {
       proof: [
         { value: 'since 2016', label: 'building software for enterprises and small firms' },
         { value: '26,000+', label: 'documents in an AI platform I built' },
-        { value: 'Audience award', label: 'Demo Day 2026, Saarland University' },
+        { value: 'Audience award', label: 'Startup Launchpad 2026, Demo Day at Saarland University' },
       ],
     },
     planner: {
@@ -649,6 +664,11 @@ export const copy: Record<Locale, Copy> = {
       result: 'Result',
       ownProduct: 'Own product',
       more: 'Visit',
+      webdesign: {
+        text: 'n3tz also shows the websites from this list on its own web design page.',
+        label: 'n3tz.ai: Web design',
+        href: 'https://n3tz.ai/en/web-design/#work',
+      },
       cases: casesEn,
     },
     griffiShots: [
@@ -660,7 +680,7 @@ export const copy: Record<Locale, Copy> = {
       title: 'Where I take work off your hands.',
       intro: 'Every project starts with one task that costs you time today. Do you recognise one of these?',
       items: [
-        { scene: 'You are on a job, the phone rings, and the caller tries the next business instead.', title: 'Calls and enquiries', text: 'An AI assistant picks up when your hands are full. It asks everything you need for the callback and sends you a short note. Emails and chat enquiries work the same way.' },
+        { scene: 'You are on a job, the phone rings, and the caller tries the next business instead.', title: 'Calls and enquiries', text: 'An AI assistant picks up when your hands are full. It asks everything you need for the callback and sends you a short note. Emails and chat enquiries work the same way.', more: { label: 'At Griffi: AI phone assistant', href: 'https://griffi.ai/en/ai-phone-assistant-trades/' } },
         { scene: 'In the evening you are still at the kitchen table writing quotes.', title: 'Quotes', text: 'An enquiry or a site measurement becomes a draft with your line items and prices. You check it and send it.' },
         { scene: 'At month end you hunt for receipts in emails, photos and folders.', title: 'Receipts', text: 'Receipts are collected, read and filed in order. At month end the folder for your accountant is ready.' },
         { scene: 'Someone types the same data from one program into the next.', title: 'Connecting programs', text: 'I connect your programs so the data moves on by itself. If a case fails, it lands, with the reason, with the person who can fix it.' },
@@ -686,14 +706,13 @@ export const copy: Record<Locale, Copy> = {
         'With n3tz I founded my own company in Saarbrücken and built Griffi, a digital office assistant for trades. As a freelancer I bring the same technology to your business, in packages that fit small companies.',
         'I speak German, English and Turkish. I come by when it helps; otherwise we meet by video.',
       ],
-      photo: { src: '/assets/work/demoday-stage.webp', width: 900, height: 1350, alt: 'Tarik Ermis pitching at Demo Day 2026, Saarland University' },
-      photoCredit: 'Demo Day 2026 · Photo: Viktoriia Karakatsii / SouthWestX',
       facts: [
         { label: 'Company', value: 'n3tz GmbH, Saarbrücken' },
         { label: 'Focus', value: 'AI on the phone, in the inbox and in your documents' },
         { label: 'Before', value: 'DAX group (freelance), elunic AG, LendeXe' },
         { label: 'Languages', value: 'German, English, Turkish' },
       ],
+      more: 'More about my career',
     },
     faq: {
       title: 'Common questions.',
@@ -714,6 +733,6 @@ export const copy: Record<Locale, Copy> = {
       copied: 'Copied',
       vcard: 'Save contact',
     },
-    footer: { legal: 'Legal notice and privacy', n3tz: 'n3tz.ai', rights: 'Tarik Ermis' },
+    footer: { legal: 'Legal notice and privacy', about: 'About me', n3tz: 'n3tz.ai', rights: 'Tarik Ermis' },
   },
 };

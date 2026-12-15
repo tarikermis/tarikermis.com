@@ -9,6 +9,8 @@ interface Props {
   alternatePath?: string;
   noindex?: boolean;
   profilePage?: boolean;
+  /** Replaces the default JSON-LD of the page. */
+  schema?: Record<string, unknown>;
   skipLabel?: string;
 }
 
@@ -20,12 +22,15 @@ const {
   alternatePath,
   noindex = false,
   profilePage = false,
+  schema,
   skipLabel = 'Skip to content',
 } = Astro.props;
 const canonical = new URL(path, Astro.site);
 const alternate = alternatePath ? new URL(alternatePath, Astro.site) : undefined;
+// x-default is the German version of this page, not the home page.
+const xDefault = alternate ? (lang === 'de' ? canonical : alternate) : undefined;
 const locale = lang === 'de' ? 'de_DE' : 'en_US';
-const pageSchema = profilePage ? {
+const defaultSchema = profilePage ? {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   url: canonical.href,
@@ -42,7 +47,7 @@ const pageSchema = profilePage ? {
       addressRegion: 'Saarland',
       addressCountry: 'DE',
     },
-    knowsLanguage: ['de', 'en', 'tr', 'fr'],
+    knowsLanguage: ['de', 'en', 'tr'],
     knowsAbout: ['AI agents', 'Process automation', 'Retrieval-augmented generation', 'Voice agents', 'Software architecture'],
     sameAs: [
       'https://github.com/tarikermis',
@@ -76,7 +81,7 @@ const pageSchema = profilePage ? {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     {alternate && <link rel="alternate" hreflang={lang === 'de' ? 'en' : 'de'} href={alternate} />}
-    {alternate && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <link rel="icon" href="/assets/n3tz-mark.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="192x192" />
@@ -102,7 +107,7 @@ const pageSchema = profilePage ? {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://tarikermis.com/og-image.png" />
 
-    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />}
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema ?? defaultSchema)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{skipLabel}</a>

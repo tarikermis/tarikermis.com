@@ -12,7 +12,7 @@ The personal site and selected work of [Tarik Ermis](https://tarikermis.com)—s
 - Selected AI, product, commerce, and platform work
 - Downloadable vCard and a locally generated contact QR code
 - Self-hosted fonts, no analytics, no cookies, and no third-party runtime requests
-- Canonical metadata, structured data, sitemap, `robots.txt`, `llms.txt`, and social cards
+- Canonical metadata, hreflang pairs, structured data, sitemap, `robots.txt`, `llms.txt`, and social cards
 - Cloudflare security headers and path redirects
 - Automated checks plus native Cloudflare Workers Builds deployment from Git
 
@@ -27,7 +27,7 @@ yarn install --frozen-lockfile
 yarn dev
 ```
 
-Build and validate the static output:
+Build and validate the static output. `yarn run check` runs the unit tests for the site check, the build and the check of the built files:
 
 ```bash
 yarn build
@@ -42,15 +42,17 @@ yarn cf:dev
 
 ## Editing content
 
-Most copy, project entries, links, and profile details live in [`src/data/content.ts`](src/data/content.ts). Shared visual styles live in [`src/styles/global.css`](src/styles/global.css).
+Home page copy, case entries, links and profile details live in [`src/data/practice.ts`](src/data/practice.ts). The founder page copy lives in [`src/data/founder.ts`](src/data/founder.ts) and its structured data in [`src/data/founder-schema.ts`](src/data/founder-schema.ts). Styles live in [`src/styles/practice.css`](src/styles/practice.css) (home and founder page) and [`src/styles/global.css`](src/styles/global.css) (legal pages). The practice stylesheet must stay the first import of a page component, because the inlined CSS follows import order.
 
 The generated site contains these public routes:
 
 ```text
-/                 English home
-/de/              German home
-/legal/           English legal notice and privacy
+/                 German home
+/en/              English home
+/ueber-mich/      German founder page
+/en/about/        English founder page
 /de/impressum/    German legal notice and privacy
+/legal/           English legal notice and privacy
 /contact.vcf      Downloadable contact card
 ```
 

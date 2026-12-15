@@ -1,6 +1,9 @@
 ---
 import { copy, plannerMatrix, profile, type Locale } from '@/data/practice';
 import '@/styles/practice.css';
+import PracticeContact from './PracticeContact.astro';
+import PracticeFooter from './PracticeFooter.astro';
+import PracticeHeader from './PracticeHeader.astro';
 
 interface Props {
   locale: Locale;
@@ -96,28 +99,7 @@ const mailFallback = `mailto:${profile.email}?subject=${encodeURIComponent(p.mai
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
 <div class="pp" data-planner-root>
-  <header class="pp-header" data-header>
-    <div class="pp-wrap pp-header__inner">
-      <a class="pp-brand" href={c.path} aria-label="Tarik Ermis">
-        <img src="/assets/n3tz-mark.svg" alt="" width="36" height="36" />
-        <span>
-          <strong>Tarik Ermis</strong>
-          <small>{locale === 'de' ? 'Software für Handwerk und kleine Betriebe' : 'Software for trades and small businesses'}</small>
-        </span>
-      </a>
-      <nav class="pp-nav" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
-        <a href="#leistungen">{c.nav.services}</a>
-        <a href="#referenzen">{c.nav.work}</a>
-        <a href="#bauplan">{c.nav.plan}</a>
-        <a href="#ablauf">{c.nav.process}</a>
-        <a href="#ueber-mich">{c.nav.about}</a>
-      </nav>
-      <div class="pp-header__actions">
-        <a class="pp-lang" href={c.alternatePath} hreflang={locale === 'de' ? 'en' : 'de'} lang={locale === 'de' ? 'en' : 'de'} aria-label={c.alternateName}>{c.alternateLabel}</a>
-        <a class="pp-btn pp-btn--dark pp-header__cta" href="#kontakt">{c.nav.cta}</a>
-      </div>
-    </div>
-  </header>
+  <PracticeHeader locale={locale} />
 
   <main id="main">
     <section class="pp-hero pp-wrap" aria-labelledby="hero-title">
@@ -154,6 +136,7 @@ const mailFallback = `mailto:${profile.email}?subject=${encodeURIComponent(p.mai
             <h3>{item.title}</h3>
             <p class="pp-services__scene">{item.scene}</p>
             <p class="pp-services__answer">{item.text}</p>
+            {item.more && <a class="pp-arrow" href={item.more.href} target="_blank" rel="noopener">{item.more.label}</a>}
           </li>
         ))}
       </ul>
@@ -241,6 +224,8 @@ const mailFallback = `mailto:${profile.email}?subject=${encodeURIComponent(p.mai
           <p class="pp-case__result">{enterprise.result}</p>
         </div>
       </article>
+
+      <p class="pp-work__more">{c.work.webdesign.text} <a class="pp-textlink" href={c.work.webdesign.href} target="_blank" rel="noopener">{c.work.webdesign.label}</a></p>
     </section>
 
     <section id="bauplan" class="pp-planner" aria-labelledby="planner-title">
@@ -332,27 +317,24 @@ const mailFallback = `mailto:${profile.email}?subject=${encodeURIComponent(p.mai
       <p class="pp-note">{c.process.pricing}</p>
     </section>
 
-    <section id="ueber-mich" class="pp-section pp-wrap pp-about" aria-labelledby="about-title">
-      <figure class="pp-about__photo">
-        <img src={c.about.photo.src} alt={c.about.photo.alt} width={c.about.photo.width} height={c.about.photo.height} loading="lazy" />
-        <figcaption>{c.about.photoCredit}</figcaption>
-      </figure>
+    <section id="ueber-mich" class="pp-section pp-wrap pp-about pp-about--profile" aria-labelledby="about-title">
+      <h2 id="about-title">{c.about.title}</h2>
       <div class="pp-about__copy">
-        <h2 id="about-title">{c.about.title}</h2>
         {c.about.paragraphs.map((text) => <p>{text}</p>)}
-        <dl class="pp-facts">
-          {c.about.facts.map((fact) => (
-            <div>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div class="pp-about__links">
-          <a class="pp-arrow" href={profile.n3tz} target="_blank" rel="noopener noreferrer">n3tz.ai</a>
-          <a class="pp-arrow" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a class="pp-arrow" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
+      </div>
+      <dl class="pp-facts">
+        {c.about.facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="pp-about__links">
+        <a class="pp-arrow pp-arrow--internal" href={c.aboutPath}>{c.about.more}</a>
+        <a class="pp-arrow" href={profile.n3tz} target="_blank" rel="noopener noreferrer">n3tz.ai</a>
+        <a class="pp-arrow" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="pp-arrow" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </section>
 
@@ -368,49 +350,10 @@ const mailFallback = `mailto:${profile.email}?subject=${encodeURIComponent(p.mai
       </div>
     </section>
 
-    <section id="kontakt" class="pp-contact pp-wrap" aria-labelledby="contact-title">
-      <div class="pp-contact__card">
-        <div class="pp-contact__copy">
-          <h2 id="contact-title">{c.contact.title}</h2>
-          <p>{c.contact.text}</p>
-          <a class="pp-contact__mail" href={`mailto:${profile.email}`}>{profile.email}</a>
-          <div class="pp-contact__actions">
-            <a class="pp-btn pp-btn--primary" href={`mailto:${profile.email}`}>{c.contact.mail}</a>
-            <a class="pp-btn pp-btn--line" href={`tel:${profile.phoneHref}`}>{c.contact.call} · {profile.phone}</a>
-            <button class="pp-btn pp-btn--ghost" type="button" data-copy-email={profile.email} data-copied-label={c.contact.copied}>{c.contact.copy}</button>
-            <a class="pp-btn pp-btn--ghost" href="/contact.vcf" download>{c.contact.vcard}</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <PracticeContact locale={locale} />
   </main>
 
-  <footer class="pp-footer">
-    <div class="pp-wrap pp-footer__inner">
-      <div class="pp-card" aria-label={locale === 'de' ? 'Visitenkarte' : 'Business card'}>
-        <div class="pp-card__name">
-          <img src="/assets/n3tz-mark.svg" alt="" width="40" height="40" loading="lazy" />
-          <div>
-            <p class="pp-card__title">Tarik Ermis</p>
-            <p>{locale === 'de' ? 'Software für Handwerk und kleine Betriebe' : 'Software for trades and small businesses'}</p>
-          </div>
-        </div>
-        <address class="pp-card__lines">
-          <a href={`tel:${profile.phoneHref}`}>{profile.phone}</a>
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <span>n3tz GmbH · Völklingen, Saarland</span>
-        </address>
-      </div>
-      <nav class="pp-footer__links" aria-label={locale === 'de' ? 'Weitere Links' : 'More links'}>
-        <a href={c.legalPath}>{c.footer.legal}</a>
-        <a href={c.alternatePath} hreflang={locale === 'de' ? 'en' : 'de'}>{c.alternateName}</a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href={profile.n3tz} target="_blank" rel="noopener noreferrer">n3tz.ai</a>
-        <p>© <span data-year>2026</span> Tarik Ermis</p>
-      </nav>
-    </div>
-  </footer>
+  <PracticeFooter locale={locale} />
 </div>
 
 <script>

@@ -1,0 +1,13 @@
+---
+import FounderPage from '@/components/FounderPage.astro';
+import { founder } from '@/data/founder';
+import { copy } from '@/data/practice';
+import { founderSchema } from '@/data/founder-schema';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const f = founder.de;
+---
+
+<BaseLayout lang="de" title={f.seo.title} description={f.seo.description} path={f.path} alternatePath={f.alternatePath} profilePage schema={founderSchema('de')} skipLabel={copy.de.skip}>
+  <FounderPage locale="de" />
+</BaseLayout>
