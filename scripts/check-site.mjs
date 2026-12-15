@@ -61,6 +61,7 @@ for (const file of requiredFiles) {
 }
 
 for (const path of allFiles) {
+  if (path.endsWith('/demoday-stage.webp')) fail('Retired stage photo in public output');
   const size = statSync(path).size;
   if (size > 25 * 1024 * 1024) fail(`${relative(root, path)} exceeds Cloudflare Workers' 25 MiB static asset limit`);
 }
@@ -114,7 +115,9 @@ for (const forbidden of ['In meinem eigenen Betrieb', 'In my own business', 'in 
 // fine on their own. Every text file in dist/ is checked, not only HTML, so both languages, structured data, meta
 // tags, alt text, llms.txt and humans.txt are covered.
 for (const path of allFiles.filter((file) => ['.html', '.txt', '.xml', '.json', '.webmanifest', '.vcf', '.js', '.css'].includes(extname(file)))) {
-  const claim = findReceiptTimeClaim(readFileSync(path, 'utf8'), extname(path));
+  const text = readFileSync(path, 'utf8');
+  if (text.includes('demoday-stage.webp')) fail(`${relative(root, path)}: retired stage photo reference`);
+  const claim = findReceiptTimeClaim(text, extname(path));
   if (claim) fail(`${relative(root, path)}: receipt time comparison found (${claim.rule}): "${claim.excerpt}"`);
 }
 
