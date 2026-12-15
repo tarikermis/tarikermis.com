@@ -1,0 +1,122 @@
+---
+import '@/styles/practice.css';
+import { founder } from '@/data/founder';
+import type { FounderLink } from '@/data/founder';
+import { copy, profile, type Locale } from '@/data/practice';
+import PracticeContact from './PracticeContact.astro';
+import PracticeFooter from './PracticeFooter.astro';
+import PracticeHeader from './PracticeHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const f = founder[locale];
+const home = copy[locale];
+const external = (link: FounderLink) => /^https?:/.test(link.href);
+const relFor = (link: FounderLink) => (link.own ? 'noopener' : 'noopener noreferrer');
+---
+
+<div class="pp pp--founder">
+  <PracticeHeader locale={locale} anchorBase={home.path} alternatePath={f.alternatePath} localContact />
+
+  <main id="main">
+    <section class="pp-hero pp-hero--page pp-wrap" aria-labelledby="founder-title">
+      <div class="pp-hero__copy">
+        <h1 id="founder-title">{f.hero.title}</h1>
+        <p class="pp-hero__intro">{f.hero.lead}</p>
+        <dl class="pp-facts pp-facts--wide">
+          {f.profile.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figure class="pp-hero__portrait">
+        <img src="/assets/tarik-2026-09-720.webp" srcset="/assets/tarik-2026-09-480.webp 480w, /assets/tarik-2026-09-720.webp 720w, /assets/tarik-2026-09.webp 960w" sizes="(min-width: 1100px) 420px, (min-width: 800px) 400px, calc(100vw - 32px)" alt={f.hero.portraitAlt} width="960" height="1200" fetchpriority="high" />
+        <figcaption>{f.hero.place}</figcaption>
+      </figure>
+    </section>
+
+    <section id="arbeit" class="pp-section pp-wrap" aria-labelledby="now-title">
+      <div class="pp-section__head">
+        <h2 id="now-title">{f.now.title}</h2>
+      </div>
+      <ul class="pp-ledger">
+        {f.now.items.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            {item.links.length > 0 && (
+              <div class="pp-ledger__links">
+                {item.links.map((link) =>
+                  external(link) ? (
+                    <a class="pp-arrow" href={link.href} target="_blank" rel={relFor(link)}>{link.label}</a>
+                  ) : (
+                    <a class="pp-arrow pp-arrow--internal" href={link.href}>{link.label}</a>
+                  ),
+                )}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="werdegang" class="pp-section pp-wrap" aria-labelledby="career-title">
+      <div class="pp-section__head">
+        <h2 id="career-title">{f.career.title}</h2>
+      </div>
+      <ol class="pp-timeline">
+        {f.career.entries.map((entry) => (
+          <li>
+            <p class="pp-timeline__period">{entry.period}</p>
+            <div>
+              <h3>{entry.role}</h3>
+              <p class="pp-timeline__org">{entry.org}</p>
+              <p>{entry.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="pp-note">{f.career.education}</p>
+      <p class="pp-stand"><time datetime={f.career.stand.iso}>{f.career.stand.label}</time></p>
+    </section>
+
+    <section id="auszeichnung" class="pp-section pp-wrap pp-about pp-about--award" aria-labelledby="award-title">
+      <h2 id="award-title">{f.award.title}</h2>
+      <div class="pp-about__copy">
+        {f.award.paragraphs.map((text) => <p>{text}</p>)}
+      </div>
+      <div class="pp-about__links">
+        <a class="pp-arrow" href={f.award.source.href} target="_blank" rel={relFor(f.award.source)} hreflang={f.award.source.lang} lang={f.award.source.lang}>{f.award.source.label}</a>
+      </div>
+    </section>
+
+    <section id="quellen" class="pp-section pp-wrap" aria-labelledby="sources-title">
+      <div class="pp-section__head">
+        <h2 id="sources-title">{f.sources.title}</h2>
+        <p class="pp-lead">{f.sources.intro}</p>
+      </div>
+      <ul class="pp-ledger pp-ledger--sources">
+        {f.sources.items.map((item) => (
+          <li>
+            <a class="pp-arrow" href={item.link.href} target="_blank" rel={relFor(item.link)} hreflang={item.link.lang} lang={item.link.lang}>{item.link.label}</a>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <PracticeContact locale={locale} />
+  </main>
+
+  <PracticeFooter locale={locale} alternatePath={f.alternatePath} currentPath={f.path} />
+</div>
+
+<script>
+  import '@/scripts/practice';
+</script>

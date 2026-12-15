@@ -1,0 +1,40 @@
+---
+import { copy, type Locale } from '@/data/practice';
+
+interface Props {
+  locale: Locale;
+  /** Prefix for the in-page anchors. Empty on the home page, the home path on every other page. */
+  anchorBase?: string;
+  /** Language switch target. Defaults to the home page of the other language. */
+  alternatePath?: string;
+  /** The page has its own contact section: the call-to-action jumps there instead of to the home page. */
+  localContact?: boolean;
+}
+
+const { locale, anchorBase = '', alternatePath, localContact = false } = Astro.props;
+const c = copy[locale];
+const switchTo = alternatePath ?? c.alternatePath;
+---
+
+<header class="pp-header" data-header>
+  <div class="pp-wrap pp-header__inner">
+    <a class="pp-brand" href={c.path} aria-label="Tarik Ermis">
+      <img src="/assets/n3tz-mark.svg" alt="" width="36" height="36" />
+      <span>
+        <strong>Tarik Ermis</strong>
+        <small>{locale === 'de' ? 'Software für Handwerk und kleine Betriebe' : 'Software for trades and small businesses'}</small>
+      </span>
+    </a>
+    <nav class="pp-nav" aria-label={locale === 'de' ? 'Hauptnavigation' : 'Main navigation'}>
+      <a href={`${anchorBase}#leistungen`}>{c.nav.services}</a>
+      <a href={`${anchorBase}#referenzen`}>{c.nav.work}</a>
+      <a href={`${anchorBase}#bauplan`}>{c.nav.plan}</a>
+      <a href={`${anchorBase}#ablauf`}>{c.nav.process}</a>
+      <a href={`${anchorBase}#ueber-mich`}>{c.nav.about}</a>
+    </nav>
+    <div class="pp-header__actions">
+      <a class="pp-lang" href={switchTo} hreflang={locale === 'de' ? 'en' : 'de'} lang={locale === 'de' ? 'en' : 'de'} aria-label={c.alternateName}>{c.alternateLabel}</a>
+      <a class="pp-btn pp-btn--dark pp-header__cta" href={`${localContact ? '' : anchorBase}#kontakt`}>{c.nav.cta}</a>
+    </div>
+  </div>
+</header>

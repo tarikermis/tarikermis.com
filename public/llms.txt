@@ -8,6 +8,8 @@ Contact: tarik@n3tz.ai, +49 1573 753 22 27. Working languages: German, English, 
 
 - [Startseite (Deutsch)](https://tarikermis.com/): services, case studies, an interactive build plan, process, FAQ and contact
 - [Homepage (English)](https://tarikermis.com/en/): the same content in English
+- [Über mich](https://tarikermis.com/ueber-mich/): who Tarik Ermis is, what he works on, career and the Startup Launchpad 2026 award with the organiser's press release as source (German)
+- [About me](https://tarikermis.com/en/about/): the same in English
 - [Impressum und Datenschutz](https://tarikermis.com/de/impressum/): legal notice and privacy (German)
 - [Legal notice and privacy](https://tarikermis.com/legal/): legal notice and privacy (English)
 - [Contact card (vCard)](https://tarikermis.com/contact.vcf): phone and email
